@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étoile 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        
+        .container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+        
+        .star {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transform-style: preserve-3d;
+        }
+        
+        .point {
+            position: absolute;
+            width: 0;
+            height: 0;
+            top: 50%;
+            left: 50%;
+            transform-origin: center;
+        }
+        
+        /* Points de l'étoile extérieure (Styles conservés) */
+        
+        /* Point 1 - Magenta */
+        .point-1 {
+            transform: translate(-50%, -50%) rotate(0deg) translateY(-180px);
+        }
+        
+        .point-1::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 120px solid #ff006e;
+            transform: translate(-50%, 0);
+            filter: drop-shadow(0 0 20px #ff006e);
+        }
+        
+        /* Point 2 - Cyan */
+        .point-2 {
+            transform: translate(-50%, -50%) rotate(72deg) translateY(-180px);
+        }
+        
+        .point-2::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 120px solid #00f5ff;
+            transform: translate(-50%, 0);
+            filter: drop-shadow(0 0 20px #00f5ff);
+        }
+        
+        /* Point 3 - Or */
+        .point-3 {
+            transform: translate(-50%, -50%) rotate(144deg) translateY(-180px);
+        }
+        
+        .point-3::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 120px solid #ffbe0b;
+            transform: translate(-50%, 0);
+            filter: drop-shadow(0 0 20px #ffbe0b);
+        }
+        
+        /* Point 4 - Magenta */
+        .point-4 {
+            transform: translate(-50%, -50%) rotate(216deg) translateY(-180px);
+        }
+        
+        .point-4::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 120px solid #ff006e;
+            transform: translate(-50%, 0);
+            filter: drop-shadow(0 0 20px #ff006e);
+        }
+        
+        /* Point 5 - Cyan */
+        .point-5 {
+            transform: translate(-50%, -50%) rotate(288deg) translateY(-180px);
+        }
+        
+        .point-5::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 120px solid #00f5ff;
+            transform: translate(-50%, 0);
+            filter: drop-shadow(0 0 20px #00f5ff);
+        }
+        
+        /* Centre de l'étoile */
+        .center {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, 
+                rgba(255, 255, 255, 0.3) 0%,
+                rgba(255, 0, 110, 0.2) 30%,
+                rgba(0, 245, 255, 0.2) 60%,
+                rgba(255, 190, 11, 0.2) 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.5),
+                        inset 0 0 30px rgba(255, 255, 255, 0.3);
+            display: flex; /* Pour centrer l'étoile intérieure */
+            justify-content: center;
+            align-items: center;
+            /* Retire l'animation */
+            /* animation: rotateCenter 10s linear infinite; */
+        }
+        
+        /* Conteneur pour l'étoile intérieure */
+        .inner-star {
+            position: relative;
+            width: 50px; /* Taille du conteneur de l'étoile intérieure */
+            height: 50px;
+            transform: rotate(-36deg); /* Rotation initiale pour l'alignement */
+        }
+
+        /* Un point de l'étoile intérieure (triangle CSS) */
+        .inner-star-point {
+            position: absolute;
+            width: 0;
+            height: 0;
+            top: 50%;
+            left: 50%;
+            transform-origin: 0 0; /* Rotation autour du centre */
+            
+            /* Styles de base du triangle */
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 40px solid #ffffff; /* Couleur de l'étoile intérieure */
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+        }
+
+        /* Positionnement et rotation des 5 points de l'étoile intérieure */
+        .inner-star-point:nth-child(1) {
+            transform: translate(-50%, -50%) rotate(0deg) translateY(-20px);
+        }
+        .inner-star-point:nth-child(2) {
+            transform: translate(-50%, -50%) rotate(72deg) translateY(-20px);
+        }
+        .inner-star-point:nth-child(3) {
+            transform: translate(-50%, -50%) rotate(144deg) translateY(-20px);
+        }
+        .inner-star-point:nth-child(4) {
+            transform: translate(-50%, -50%) rotate(216deg) translateY(-20px);
+        }
+        .inner-star-point:nth-child(5) {
+            transform: translate(-50%, -50%) rotate(288deg) translateY(-20px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="star">
+            <div class="point point-1"></div>
+            <div class="point point-2"></div>
+            <div class="point point-3"></div>
+            <div class="point point-4"></div>
+            <div class="point point-5"></div>
+            <div class="center">
+                <div class="inner-star">
+                    <div class="inner-star-point"></div>
+                    <div class="inner-star-point"></div>
+                    <div class="inner-star-point"></div>
+                    <div class="inner-star-point"></div>
+                    <div class="inner-star-point"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
